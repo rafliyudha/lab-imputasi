@@ -5,7 +5,13 @@ import {
 } from "./imputasi.js";
 
 const $ = (id) => document.getElementById(id);
-const SATUAN = { WT: "m", SM: "", Rf: "mm", Temp: "°C" };
+
+// Satuan Rf di data. Nilai maksimal sekitar 0,14, jadi kemungkinan besar meter.
+// Setelah dosen mengonfirmasi satuannya, sesuaikan: jika sudah mm, pakai "mm" dan 1.
+const RF_SATUAN = "m";
+const RF_KE_MM = 1000;
+
+const SATUAN = { WT: "m", SM: "", Rf: RF_SATUAN, Temp: "°C" };
 const NAMA = { WT: "Muka air tanah (WT)", SM: "Kelembapan tanah (SM)", Rf: "Curah hujan (Rf)", Temp: "Suhu (Temp)" };
 const WARNA = { linier: "#2f6b4f", rataBergerak: "#2b6cb0", spline: "#8e44ad" };
 const fmt = (v, d = 3) => (adaNilai(v) ? v.toFixed(d) : "—");
@@ -35,7 +41,6 @@ async function terapkan(teks, sumber) {
   sel.innerHTML = "";
   Object.keys(data.seri).forEach((k) => sel.add(new Option(NAMA[k], k)));
   if (data.seri.WT) sel.value = "WT";
-  const hilang = Object.values(data.seri)[0].filter((v) => !adaNilai(v)).length;
   $("status").textContent = `Sumber: ${sumber} · ${data.n} baris · kolom dikenali: ${Object.keys(data.seri).join(", ")}.`;
   hitung();
 }
@@ -86,7 +91,8 @@ function gambarGrafik() {
   for (const m of aktif) {
     ds.push({
       label: METODE[m].nama, data: imputasi[m].map((v, i) => (adaNilai(asli[i]) ? null : v)),
-      borderColor: WARNA[m], backgroundColor: WARNA[m], showLine: false, pointRadius: 4, pointStyle: m === "linier" ? "circle" : m === "spline" ? "triangle" : "rectRot",
+      borderColor: WARNA[m], backgroundColor: WARNA[m], showLine: false, pointRadius: 4,
+      pointStyle: m === "linier" ? "circle" : m === "spline" ? "triangle" : "rectRot",
     });
   }
   if (grafik) grafik.destroy();
@@ -106,7 +112,7 @@ function gambarGrafik() {
 }
 
 function gambarTabelData() {
-  const { k, asli, imputasi } = hasil;
+  const { asli, imputasi } = hasil;
   const ms = Object.keys(METODE);
   let h = `<tr><th>Tanggal</th><th>Asli</th>${ms.map((m) => `<th>${METODE[m].nama}</th>`).join("")}</tr>`;
   data.tanggal.forEach((t, i) => {
@@ -142,7 +148,8 @@ function gambarProyeksi() {
   const N = 14, proy = proyeksiLinier(penuh, N, 4);
   box.textContent = `Seri WT diisi memakai ${METODE[kunci].nama} (terbaik menurut RMSE), lalu diproyeksikan h = 4 langkah dengan regresi linier dari ${N} titik terakhir. Dipilih karena sederhana, transparan, dan cukup untuk tren jangka sangat pendek; tidak menangkap pola musiman atau lonjakan hujan.`;
   const rf = data.seri.Rf ? METODE[kunci].fn(data.seri.Rf) : null;
-  const h7 = rf ? rf.slice(-7).reduce((s, v) => s + v, 0) : null;
+  // Curah hujan 7 hari terakhir dalam mm, untuk aturan eskalasi
+  const h7 = rf ? rf.slice(-7).reduce((s, v) => s + v, 0) * RF_KE_MM : null;
   let h = "<tr><th>Langkah</th><th>WT (m)</th><th>Kelas</th><th class='kiri'>Tindakan</th></tr>";
   const hari = klasifikasi(penuh[penuh.length - 1], h7);
   h += `<tr><td>Terakhir (data)</td><td>${fmt(penuh[penuh.length - 1])}</td><td><span class="kelas k-${hari}">${hari}</span></td><td class="kiri">${ATURAN.find((a) => a.kelas === hari).tindakan}</td></tr>`;

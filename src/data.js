@@ -8,6 +8,21 @@ export function deteksiPemisah(baris) {
   return kandidat[0][1] > 0 ? kandidat[0][0] : ",";
 }
 
+// Memecah satu baris CSV. Koma di dalam tanda kutip TIDAK dianggap pemisah,
+// sehingga "30,9" tetap satu sel.
+export function pecahBaris(baris, sep) {
+  const out = [];
+  let cur = "";
+  let dalamKutip = false;
+  for (const ch of baris) {
+    if (ch === '"') dalamKutip = !dalamKutip;
+    else if (ch === sep && !dalamKutip) { out.push(cur); cur = ""; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim());
+}
+
 export function keAngka(teks) {
   if (teks === undefined || teks === null) return null;
   let t = String(teks).trim().replace(/^"|"$/g, "");
@@ -19,16 +34,16 @@ export function keAngka(teks) {
 }
 
 export function parseCSV(teks) {
-  const baris = teks.replace(/^﻿/, "").split(/\r?\n/).filter((b) => b.trim() !== "");
+  const baris = teks.replace(/^\uFEFF/, "").split(/\r?\n/).filter((b) => b.trim() !== "");
   if (baris.length < 2) throw new Error("CSV kosong atau hanya berisi header.");
   const sep = deteksiPemisah(baris[0]);
-  const header = baris[0].split(sep).map((h) => h.trim().replace(/^"|"$/g, ""));
-  const rows = baris.slice(1).map((b) => b.split(sep).map((s) => s.trim()));
+  const header = pecahBaris(baris[0], sep).map((h) => h.replace(/^"|"$/g, ""));
+  const rows = baris.slice(1).map((b) => pecahBaris(b, sep));
   return { header, rows };
 }
 
 const POLA = {
-  tanggal: /^(date|tanggal|tgl|waktu|time|datetime)/i,
+  tanggal: /^(date|day|tanggal|tgl|waktu|time|datetime)/i,
   WT: /^(wt|water.?table|muka.?air|tma|gwl)/i,
   SM: /^(sm|soil.?moist|kelembapan|kelembaban)/i,
   Rf: /^(rf|rain|curah|ch$|precip)/i,
