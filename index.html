@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lab Perbandingan Imputasi · Data Muka Air Gambut</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<header class="atas">
+  <h1>Lab Perbandingan Imputasi</h1>
+  <p>Data sensor lahan gambut Sabangau · untuk analis data</p>
+</header>
+<main>
+  <section class="kartu" id="kontrol">
+    <div class="baris">
+      <label>Variabel
+        <select id="variabel"></select>
+      </label>
+      <label>Sembunyikan (%)
+        <input type="number" id="frak" min="5" max="30" value="10" />
+      </label>
+      <label>Ulangan
+        <input type="number" id="ulang" min="1" max="100" value="20" />
+      </label>
+      <label>Seed
+        <input type="number" id="seed" value="42" />
+      </label>
+    </div>
+    <div class="baris">
+      <label class="berkas">Unggah CSV lain <input type="file" id="berkas" accept=".csv,text/csv" /></label>
+      <button id="ekspor" type="button">Ekspor hasil imputasi (CSV)</button>
+    </div>
+    <p id="status" class="catatan" role="status"></p>
+  </section>
+
+  <section class="kartu">
+    <h2>1. Data dan grafik (W1, W2)</h2>
+    <div class="baris metode" id="pilihMetode"></div>
+    <div class="grafik"><canvas id="grafik"></canvas></div>
+    <p class="catatan">Titik oranye = nilai hilang yang diisi. Garis abu-abu = data asli (terputus di lubang).</p>
+    <details>
+      <summary>Tabel data (<span id="jmlRow"></span> baris)</summary>
+      <div class="gulir"><table id="tabelData"></table></div>
+    </details>
+  </section>
+
+  <section class="kartu">
+    <h2>2. Evaluasi imputasi (W3)</h2>
+    <p id="penjelasEval" class="catatan"></p>
+    <div class="gulir"><table id="tabelError"></table></div>
+    <div id="rekom" class="rekom"></div>
+    <div id="peringatan" class="peringatan" hidden></div>
+  </section>
+
+  <section class="kartu">
+    <h2>3. Proyeksi 4 langkah dan klasifikasi risiko (W4, W5)</h2>
+    <p id="penjelasProyeksi" class="catatan"></p>
+    <div class="gulir"><table id="tabelProyeksi"></table></div>
+    <h3>Aturan klasifikasi</h3>
+    <div class="gulir"><table id="tabelAturan"></table></div>
+  </section>
+
+  <section class="kartu" id="metodologi">
+    <h2>4. Metodologi dan keterbatasan (W6)</h2>
+    <div id="isiMetodologi"></div>
+  </section>
+</main>
+<footer>
+  <p>Bukan alat peringatan resmi. Sumber dan pustaka: lihat Metodologi dan README.</p>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

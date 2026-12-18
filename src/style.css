@@ -1,0 +1,36 @@
+:root{--bg:#f4f6f3;--s:#fff;--t:#1d2521;--m:#5c6b63;--a:#2f6b4f;--b:#d3ddd6;--warn:#fff4d6;--warnb:#e0b84a;--rek:#e3ece6}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--s:#1c2420;--t:#e6efe9;--m:#9fb3a7;--a:#6fbf94;--b:#32403a;--warn:#3a321a;--warnb:#a98a2a;--rek:#263129}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.atas{background:var(--s);border-bottom:1px solid var(--b);padding:12px 16px}
+.atas h1{font-size:1.15rem;margin:0}.atas p{margin:2px 0 0;font-size:.85rem;color:var(--m)}
+main{max-width:960px;margin:0 auto;padding:12px;display:grid;gap:12px}
+.kartu{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px}
+h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:.95rem;margin:14px 0 6px}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--m);gap:3px}
+input,select,button{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--b);border-radius:8px;background:var(--s);color:var(--t)}
+input[type=number]{width:90px}
+button{cursor:pointer;border-color:var(--a);color:var(--a)}button:hover{background:var(--a);color:#fff}
+.berkas input{padding:5px}
+.metode label{flex-direction:row;align-items:center;gap:6px;color:var(--t);font-size:.9rem}
+.metode input{width:auto}
+.grafik{position:relative;height:320px}
+.catatan{font-size:.82rem;color:var(--m);margin:6px 0}
+.gulir{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border:1px solid var(--b);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.kiri{text-align:left;white-space:normal}
+th{background:rgba(127,127,127,.1)}
+tr.terbaik td{background:var(--rek);font-weight:600}
+td.hilang{color:#c2600a;font-weight:600}
+.rekom{background:var(--rek);border-radius:10px;padding:10px 12px;margin-top:10px}
+.peringatan{background:var(--warn);border:1px solid var(--warnb);border-radius:10px;padding:10px 12px;margin-top:8px}
+details summary{cursor:pointer;color:var(--a);margin-top:6px}
+details .gulir{max-height:320px;overflow:auto;margin-top:6px}
+#isiMetodologi p,#isiMetodologi li{font-size:.92rem}
+.kelas{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:600;font-size:.8rem;color:#fff}
+.k-Rendah{background:#2f8f5b}.k-Sedang{background:#b58a00}.k-Tinggi{background:#d9731f}.k-Ekstrem{background:#b3261e}
+footer{text-align:center;color:var(--m);font-size:.8rem;padding:16px}
+@media (max-width:560px){.grafik{height:260px}input[type=number]{width:76px}}
